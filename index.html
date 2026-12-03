@@ -1,175 +1,593 @@
+```html
 <!DOCTYPE html>
-<html lang="km">
+<html lang="km" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="THEANY - Personal Website">
-  <title>THEANY | Personal Website</title>
+  <title>THEANY | Creative & AI Developer</title>
+  <!-- Google Fonts: Kantumruy Pro for crisp Khmer & Plus Jakarta Sans for modern English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+            khmer: ['"Kantumruy Pro"', 'sans-serif'],
+          },
+          colors: {
+            dark: {
+              950: '#060913',
+              900: '#0b101e',
+              800: '#12192c',
+              700: '#1c2642',
+            }
+          },
+          animation: {
+            'blob': 'blob 8s infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'wave': 'wave 1.2s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(25px, -20px) scale(1.08)' },
+              '100%': { transform: 'translate(-20px, 15px) scale(0.95)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(3deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+            },
+            wave: {
+              '0%, 100%': { height: '25%' },
+              '50%': { height: '100%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root{
-      --navy:#101827; --navy2:#18263b; --blue:#4f8cff;
-      --ink:#172033; --muted:#68758a; --paper:#f5f7fb;
-      --white:#fff; --line:#e7ebf2; --shadow:0 18px 50px rgba(20,35,60,.09);
+    body {
+      background-color: #060913;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      overflow-x: hidden;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:82px}
-    body{margin:0;background:var(--paper);color:var(--ink);
-      font-family:system-ui,-apple-system,"Noto Sans Khmer","Khmer OS System",Arial,sans-serif;line-height:1.7}
-    a{color:inherit}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,24,39,.96);
-      backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav{max-width:1080px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .brand{font-size:21px;font-weight:850;letter-spacing:2px;text-decoration:none}
-    .brand span{color:#7eb0ff}
-    .links{display:flex;gap:20px;align-items:center}
-    .links a{text-decoration:none;color:#d8e1ef;font-size:14px}
-    .links a:hover{color:#fff}
-    .menu{display:none;border:1px solid #43516a;background:transparent;color:#fff;border-radius:10px;padding:7px 11px;font-size:18px}
-    .hero{background:radial-gradient(circle at 80% 20%,#31588b 0,#1c3557 30%,#101827 72%);
-      color:#fff;padding:82px 20px 88px;overflow:hidden}
-    .hero-inner{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:45px}
-    .eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
-      padding:6px 13px;border-radius:30px;color:#dce9ff;font-size:13px}
-    h1{font-size:clamp(42px,8vw,70px);line-height:1.12;margin:20px 0 12px;letter-spacing:1px}
-    .hero p{color:#d1dced;font-size:18px;max-width:580px;margin:0}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 19px;font-weight:700}
-    .btn-primary{background:#fff;color:#14233b}
-    .btn-outline{border:1px solid rgba(255,255,255,.35);color:#fff}
-    .profile-card{justify-self:center;width:min(260px,100%);aspect-ratio:1;border-radius:32px;
-      background:linear-gradient(145deg,#7eb0ff,#294d7e);display:grid;place-items:center;
-      border:1px solid rgba(255,255,255,.25);box-shadow:0 25px 70px rgba(0,0,0,.25);transform:rotate(3deg)}
-    .profile-card div{width:78%;height:78%;border:1px solid rgba(255,255,255,.35);border-radius:25px;
-      display:grid;place-items:center;background:rgba(16,24,39,.22);font-size:65px;font-weight:900;letter-spacing:5px}
-    main{max-width:1000px;margin:auto;padding:25px 20px 70px}
-    section{padding:48px 0}
-    .section-head{text-align:center;margin-bottom:25px}
-    .section-head small{color:var(--blue);font-weight:800;letter-spacing:1.5px}
-    .section-head h2{font-size:30px;margin:5px 0 7px}
-    .section-head p{color:var(--muted);margin:0}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
-    .card h3{margin:0 0 9px;font-size:20px}
-    .card p{margin:0;color:var(--muted)}
-    .feature-list{display:grid;gap:12px}
-    .feature{display:flex;gap:12px;align-items:flex-start}
-    .dot{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#edf4ff;color:#3978d8;
-      display:grid;place-items:center;font-weight:900}
-    .feature strong{display:block}
-    .feature span{font-size:14px;color:var(--muted)}
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .tile{min-height:150px;border-radius:18px;background:linear-gradient(145deg,#e8f0ff,#d8e3f4);
-      border:1px solid #dce6f5;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      text-align:center;padding:18px;color:#31527f}
-    .tile b{font-size:28px}
-    .tile span{font-size:13px;margin-top:6px}
-    .contact{background:var(--navy);color:#fff;border-radius:24px;padding:32px;text-align:center}
-    .contact p{color:#c8d4e5;margin:5px 0 20px}
-    .contact .btn{background:#fff;color:#14233b}
-    .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:680px;margin:22px auto 0;text-align:left}
-    .contact-link{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid rgba(255,255,255,.2);
-      border-radius:13px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:750}
-    .contact-link span{font-size:13px;font-weight:400;color:#c8d4e5;overflow-wrap:anywhere}
-    .contact-link[href]:hover{background:rgba(255,255,255,.14)}
-    .contact-pending{opacity:.78}
-    footer{text-align:center;color:#7c8798;font-size:13px;padding:25px 15px 35px}
-    @media(max-width:700px){
-      .nav{padding:12px 16px}.menu{display:block}
-      .links{display:none;position:absolute;left:12px;right:12px;top:62px;background:#18263b;
-        padding:16px;border:1px solid #34445d;border-radius:14px;flex-direction:column;align-items:stretch;gap:13px}
-      .links.open{display:flex}.links a{padding:4px}
-      .hero{padding:58px 20px 65px}.hero-inner{grid-template-columns:1fr;text-align:center;gap:32px}
-      .hero p{margin:auto}.actions{justify-content:center}.profile-card{width:190px;grid-row:1}
-      .about{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}
-      section{padding:37px 0}.contact{padding:26px 18px}
+
+    /* Custom Glassmorphism Utilities */
+    .glass {
+      background: rgba(18, 25, 44, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    @media(max-width:390px){.gallery{grid-template-columns:1fr}}
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 34, 60, 0.65) 0%, rgba(12, 18, 34, 0.85) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.22);
+    }
+
+    /* Subtle Grid Background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* 3D Monogram Card Shine */
+    .monogram-glow {
+      box-shadow: 
+        0 0 60px -15px rgba(99, 102, 241, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="#home">THE<span>ANY</span></a>
-      <button class="menu" aria-label="បើកម៉ឺនុយ" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
-      <div class="links">
-        <a href="#home">ទំព័រដើម</a>
-        <a href="#about">អំពីខ្ញុំ</a>
-        <a href="#gallery">ស្នាដៃ</a>
-        <a href="#contact">ទំនាក់ទំនង</a>
+<body class="bg-grid selection:bg-indigo-500 selection:text-white">
+
+  <!-- Ambient Glowing Background Blobs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[45vw] h-[45vw] max-w-[520px] max-h-[520px] rounded-full bg-indigo-600/20 blur-[120px] animate-blob"></div>
+    <div class="absolute top-[25%] right-[-10%] w-[40vw] h-[40vw] max-w-[480px] max-h-[480px] rounded-full bg-cyan-500/15 blur-[120px] animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-[-15%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] rounded-full bg-purple-600/15 blur-[130px] animate-blob" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- 1. Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center font-extrabold text-white text-sm tracking-wider shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+          TA
+        </div>
+        <span class="text-xl font-extrabold tracking-[0.18em] text-white">
+          THE<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">ANY</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-white transition-colors py-1">ទំព័រដើម</a>
+        <a href="#about" class="hover:text-white transition-colors py-1">អំពីខ្ញុំ</a>
+        <a href="#work" class="hover:text-white transition-colors py-1">ស្នាដៃ</a>
+        <a href="#contact" class="hover:text-white transition-colors py-1">ទំនាក់ទំនង</a>
+      </div>
+
+      <!-- Desktop Quick CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          KhmerSpeak AI
+        </a>
+        <button id="menuBtn" aria-label="បើកម៉ឺនុយ" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition-colors">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
     </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-5 pt-2 border-t border-white/10 bg-dark-900/95 backdrop-blur-xl">
+      <div class="flex flex-col space-y-2 text-base font-medium text-slate-300">
+        <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ទំព័រដើម</a>
+        <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition-colors">អំពីខ្ញុំ</a>
+        <a href="#work" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ស្នាដៃ</a>
+        <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ទំនាក់ទំនង</a>
+      </div>
+    </div>
   </header>
 
-  <div class="hero" id="home">
-    <div class="hero-inner">
-      <div>
-        <span class="eyebrow">PERSONAL WEBSITE</span>
-        <h1>សូមស្វាគមន៍មកកាន់<br>THEANY</h1>
-        <p>កន្លែងផ្ទាល់ខ្លួនសម្រាប់ចែករំលែកគំនិត ចំណេះដឹង និងស្នាដៃថ្មីៗ។</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#about">ស្វែងយល់បន្ថែម</a>
-          <a class="btn btn-outline" href="#contact">ទំនាក់ទំនង</a>
+  <!-- 2. Hero Section -->
+  <section id="home" class="relative pt-14 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Content -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold tracking-widest uppercase">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+          CREATIVE & AI DEVELOPER
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.22] text-white">
+          សូមស្វាគមន៍មកកាន់<br>
+          <span class="bg-gradient-to-r from-indigo-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
+            THEANY
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+          កន្លែងផ្ទាល់ខ្លួនសម្រាប់ចែករំលែកគំនិត ចំណេះដឹង និងស្នាដៃបច្ចេកវិទ្យា AI ថ្មីៗ ដើម្បីបង្កើតដំណោះស្រាយឌីជីថលប្រកបដោយភាពច្នៃប្រឌិត។
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#work" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all flex items-center gap-2">
+            <span>ស្វែងយល់ពីស្នាដៃ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded-2xl glass hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/15 transition-all">
+            ទំនាក់ទំនង
+          </a>
         </div>
       </div>
-      <div class="profile-card" aria-label="THEANY monogram"><div>TA</div></div>
+
+      <!-- Right 3D-Styled Glowing Monogram Card -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative group">
+          <!-- Outer Glow Halo -->
+          <div class="absolute -inset-2 rounded-[2.5rem] bg-gradient-to-tr from-indigo-600 via-cyan-400 to-purple-600 opacity-50 blur-xl group-hover:opacity-75 transition-opacity duration-500"></div>
+          
+          <!-- 3D Floating Card -->
+          <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-[2.25rem] bg-gradient-to-br from-indigo-500/30 via-slate-900/90 to-cyan-500/20 p-4 border border-white/20 monogram-glow animate-float flex items-center justify-center">
+            <!-- Inner Glass Frame -->
+            <div class="w-full h-full rounded-[1.6rem] bg-dark-950/70 border border-white/15 flex flex-col items-center justify-center relative overflow-hidden">
+              <!-- Decorative Top Dots -->
+              <div class="absolute top-4 left-4 flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              
+              <span class="text-6xl sm:text-7xl font-black tracking-widest bg-gradient-to-b from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent select-none">
+                TA
+              </span>
+              <span class="mt-2 text-[11px] font-bold tracking-[0.28em] text-cyan-300/80 uppercase">
+                AI STUDIO
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-24 pb-24">
+
+    <!-- 3. About Section (Bento Grid Layout) -->
+    <section id="about" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-[0.2em] text-cyan-400 uppercase">ABOUT ME</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">អំពី THEANY</h2>
+        <p class="text-slate-400 mt-2 text-sm sm:text-base">ស្វែងយល់បន្ថែមអំពីចក្ខុវិស័យ និងគោលដៅនៃការបង្កើតស្នាដៃ</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Main Introduction Bento Card -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl mb-5">
+              👋
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">សួស្តី! ខ្ញុំគឺ THEANY</h3>
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              នេះជាគេហទំព័រផ្ទាល់ខ្លួនរបស់ <strong class="text-white">THEANY</strong>។ ខ្ញុំបង្កើតកន្លែងនេះឡើងដើម្បីបង្ហាញព័ត៌មាន ស្នាដៃបច្ចេកវិទ្យា AI និងចែករំលែកចំណេះដឹងមានប្រយោជន៍ដល់សហគមន៍។
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>📍 ភ្នំពេញ, កម្ពុជា</span>
+            <span class="text-cyan-400 font-semibold">AI & Creative Tech</span>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars Bento Grid -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <!-- Pillar 01 -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-indigo-500/20 text-indigo-300 font-extrabold text-xs tracking-wider mb-4">
+                01
+              </span>
+              <h4 class="text-lg font-bold text-white mb-2">ចែករំលែក</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                ចែករំលែកគំនិត បទពិសោធន៍ និងចំណេះដឹងបច្ចេកវិទ្យាដែលមានប្រយោជន៍។
+              </p>
+            </div>
+            <div class="mt-6 w-8 h-1 rounded-full bg-indigo-500/60"></div>
+          </div>
+
+          <!-- Pillar 02 -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 font-extrabold text-xs tracking-wider mb-4">
+                02
+              </span>
+              <h4 class="text-lg font-bold text-white mb-2">បង្ហាញស្នាដៃ</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                ដាក់បង្ហាញគម្រោង AI កម្មវិធី និងការងារច្នៃប្រឌិតផ្ទាល់ខ្លួនថ្មីៗ។
+              </p>
+            </div>
+            <div class="mt-6 w-8 h-1 rounded-full bg-cyan-500/60"></div>
+          </div>
+
+          <!-- Pillar 03 -->
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-purple-500/20 text-purple-300 font-extrabold text-xs tracking-wider mb-4">
+                03
+              </span>
+              <h4 class="text-lg font-bold text-white mb-2">ភ្ជាប់ទំនាក់ទំនង</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                ជួបមនុស្សថ្មីៗ ផ្លាស់ប្តូរយោបល់ និងបង្កើតឱកាសសហការគ្នា។
+              </p>
+            </div>
+            <div class="mt-6 w-8 h-1 rounded-full bg-purple-500/60"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Work / Projects Section -->
+    <section id="work" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-[0.2em] text-indigo-400 uppercase">FEATURED WORK</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">ស្នាដៃ និងគម្រោង</h2>
+        <p class="text-slate-400 mt-2 text-sm sm:text-base">គម្រោងបច្ចេកវិទ្យា AI និងការច្នៃប្រឌិតដែលបានអភិវឌ្ឍ</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Card 1 (Featured): Khmer Voice Studio -->
+        <a href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener" class="lg:col-span-12 glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden group border-indigo-500/30 block">
+          <!-- Glowing Gradient Accent -->
+          <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/15 via-purple-600/10 to-cyan-500/15 opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-pink-500 to-indigo-500 text-white text-xs font-extrabold tracking-wider shadow-md">
+                  AI TTS 2.0
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-cyan-300 text-xs font-semibold border border-white/10">
+                  24kHz Studio WAV
+                </span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-3">
+                <span>Khmer Voice Studio</span>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </h3>
+
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                កម្មវិធីបង្កើតសំឡេង AI ខ្មែរ (នារី បុរស កុមារ) កម្រិតច្បាស់ខ្ពស់ 24kHz WAV មានមុខងារកំណត់អារម្មណ៍ និងល្បឿន សម្រាប់វីដេអូ TikTok, YouTube, Podcast ឬការងារពាណិជ្ជកម្ម។
+              </p>
+
+              <div class="pt-2 flex flex-wrap gap-2 text-xs text-slate-300">
+                <span class="px-3 py-1.5 rounded-xl bg-dark-950/60 border border-white/10">👩 សំឡេងនារី</span>
+                <span class="px-3 py-1.5 rounded-xl bg-dark-950/60 border border-white/10">👨 សំឡេងបុរស</span>
+                <span class="px-3 py-1.5 rounded-xl bg-dark-950/60 border border-white/10">🧒 សំឡេងកុមារ</span>
+                <span class="px-3 py-1.5 rounded-xl bg-dark-950/60 border border-white/10">🎚️ កំណត់អារម្មណ៍ & ល្បឿន</span>
+              </div>
+            </div>
+
+            <!-- Audio Waveform Visual Decoration -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-dark-950/80 border border-white/10 p-5 shadow-inner">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">
+                      អា
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">អាពី (Sweet Melodic)</div>
+                      <div class="text-[11px] text-slate-400">ផ្អែមស្រទន់ • ពេញនិយម</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                    READY
+                  </span>
+                </div>
+
+                <!-- Animated Audio Bars -->
+                <div class="h-16 flex items-center justify-center gap-1.5 px-2 bg-white/[0.02] rounded-xl border border-white/5">
+                  <span class="w-1.5 bg-pink-500 rounded-full animate-wave" style="animation-delay: 0.1s; height: 40%;"></span>
+                  <span class="w-1.5 bg-indigo-400 rounded-full animate-wave" style="animation-delay: 0.2s; height: 75%;"></span>
+                  <span class="w-1.5 bg-cyan-400 rounded-full animate-wave" style="animation-delay: 0.3s; height: 55%;"></span>
+                  <span class="w-1.5 bg-purple-400 rounded-full animate-wave" style="animation-delay: 0.4s; height: 90%;"></span>
+                  <span class="w-1.5 bg-pink-400 rounded-full animate-wave" style="animation-delay: 0.5s; height: 60%;"></span>
+                  <span class="w-1.5 bg-indigo-500 rounded-full animate-wave" style="animation-delay: 0.15s; height: 100%;"></span>
+                  <span class="w-1.5 bg-cyan-300 rounded-full animate-wave" style="animation-delay: 0.35s; height: 70%;"></span>
+                  <span class="w-1.5 bg-purple-500 rounded-full animate-wave" style="animation-delay: 0.25s; height: 45%;"></span>
+                  <span class="w-1.5 bg-pink-500 rounded-full animate-wave" style="animation-delay: 0.45s; height: 85%;"></span>
+                  <span class="w-1.5 bg-indigo-400 rounded-full animate-wave" style="animation-delay: 0.05s; height: 65%;"></span>
+                  <span class="w-1.5 bg-cyan-400 rounded-full animate-wave" style="animation-delay: 0.3s; height: 95%;"></span>
+                  <span class="w-1.5 bg-purple-400 rounded-full animate-wave" style="animation-delay: 0.2s; height: 50%;"></span>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                  <span>ចុចដើម្បីសាកល្បងប្រើប្រាស់</span>
+                  <span class="text-indigo-400 font-semibold group-hover:underline">បើកកម្មវិធី →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: KhmerSpeak AI រចនារូបភាព -->
+        <a href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener" class="lg:col-span-6 glass-card rounded-3xl p-7 flex flex-col justify-between group block">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-2xl">
+                🎨
+              </div>
+              <span class="text-xs font-semibold text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                AI Image Studio
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-2.5 flex items-center justify-between">
+              <span>KhmerSpeak AI រចនារូបភាព</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              បង្កើត និងរចនារូបភាពបែបច្នៃប្រឌិតដោយប្រើបច្ចេកវិទ្យា AI យ៉ាងរហ័ស និងមានគុណភាពខ្ពស់សម្រាប់ការងារឌីហ្សាញផ្សេងៗ។
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-cyan-400">
+            khmerspeak-ai.ai.studio ↗
+          </div>
+        </a>
+
+        <!-- Card 3: គំនិត & អត្ថបទ -->
+        <div class="lg:col-span-6 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-2xl">
+                ✍️
+              </div>
+              <span class="text-xs font-semibold text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                Blog & Notes
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">
+              គំនិត & អត្ថបទ
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              ការចែករំលែកបទពិសោធន៍ គំនិតច្នៃប្រឌិត និងចំណេះដឹងផ្សេងៗជុំវិញបច្ចេកវិទ្យា និងការអភិវឌ្ឍខ្លួន។
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400">
+            កំពុងធ្វើបច្ចុប្បន្នភាពអត្ថបទថ្មីៗ...
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Interactive Contact Section -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="glass-card rounded-[2rem] p-7 sm:p-12 relative overflow-hidden border-indigo-500/25">
+        <!-- Ambient Contact Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center mb-10">
+          <span class="text-xs font-extrabold tracking-[0.2em] text-cyan-400 uppercase">GET IN TOUCH</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">ចង់ទាក់ទងមក THEANY?</h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">
+            អាចទាក់ទង និងស្វែងយល់ពីគម្រោងរបស់ THEANY តាមរយៈបណ្តាញខាងក្រោម។
+          </p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          <!-- Telegram Card -->
+          <a href="https://t.me/theany153" target="_blank" rel="noopener" class="p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 transition-all flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+              ✈️
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                Telegram
+                <span class="text-xs text-sky-400 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+              </div>
+              <div class="text-sm text-slate-300 truncate">@theany153</div>
+            </div>
+          </a>
+
+          <!-- Email Card with Copy Button -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 transition-all flex items-center justify-between gap-3 group">
+            <a href="mailto:vongsokuntheany2@gmail.com" class="flex items-center gap-4 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                ✉️
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white">Email</div>
+                <div class="text-xs sm:text-sm text-slate-300 truncate">vongsokuntheany2@gmail.com</div>
+              </div>
+            </a>
+            <button onclick="copyEmail()" title="ចម្លងអ៊ីមែល" class="p-2.5 rounded-xl bg-white/10 hover:bg-indigo-500 text-slate-200 hover:text-white transition-colors shrink-0" aria-label="ចម្លងអ៊ីមែល">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Facebook Placeholder -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4 opacity-70">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl shrink-0">
+              📘
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-200">Facebook</div>
+              <div class="text-xs text-slate-400">បន្ថែមតំណ Facebook នៅពេលក្រោយ</div>
+            </div>
+          </div>
+
+          <!-- Phone Placeholder -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4 opacity-70">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
+              📞
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-200">Phone</div>
+              <div class="text-xs text-slate-400">បន្ថែមលេខទូរស័ព្ទនៅពេលក្រោយ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. Clean Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 text-center text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-bold tracking-widest text-white">
+        THE<span class="text-indigo-400">ANY</span>
+      </div>
+      <p>© 2026 THEANY. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification for Copy Email -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-3 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5 backdrop-blur-xl">
+      <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span>
+      <span>បានចម្លងអ៊ីមែល vongsokuntheany2@gmail.com រួចរាល់!</span>
     </div>
   </div>
 
-  <main>
-    <section id="about">
-      <div class="section-head">
-        <small>ABOUT</small>
-        <h2>អំពី THEANY</h2>
-        <p>សូមស្វាគមន៍មកកាន់គេហទំព័រផ្ទាល់ខ្លួនរបស់ខ្ញុំ</p>
-      </div>
-      <div class="about">
-        <article class="card">
-          <h3>សួស្តី! 👋</h3>
-          <p>នេះជាគេហទំព័រផ្ទាល់ខ្លួនរបស់ THEANY។ ខ្ញុំប្រើគេហទំព័រនេះដើម្បីបង្ហាញព័ត៌មាន ស្នាដៃ និងចែករំលែកអ្វីៗដែលខ្ញុំចាប់អារម្មណ៍។</p>
-        </article>
-        <article class="card feature-list">
-          <div class="feature"><div class="dot">01</div><div><strong>ចែករំលែក</strong><span>គំនិត និងចំណេះដឹងមានប្រយោជន៍</span></div></div>
-          <div class="feature"><div class="dot">02</div><div><strong>បង្ហាញស្នាដៃ</strong><span>គម្រោង និងការងារផ្ទាល់ខ្លួន</span></div></div>
-          <div class="feature"><div class="dot">03</div><div><strong>ភ្ជាប់ទំនាក់ទំនង</strong><span>ជួបមនុស្ស និងបង្កើតឱកាសថ្មីៗ</span></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <div class="section-head">
-        <small>MY WORK</small>
-        <h2>ស្នាដៃ និងចំណាប់អារម្មណ៍</h2>
-        <p>តំបន់នេះអាចបន្ថែមរូបភាព និងគម្រោងរបស់អ្នកនៅពេលក្រោយ</p>
-      </div>
-      <div class="gallery">
-        <div class="tile"><b>✦</b><strong>គម្រោង</strong><span>គម្រោងផ្ទាល់ខ្លួន</span></div>
-        <div class="tile"><b>▧</b><strong>រូបភាព</strong><span>រូបភាព និងអនុស្សាវរីយ៍</span></div>
-        <div class="tile"><b>✎</b><strong>គំនិត</strong><span>អត្ថបទ និងការចែករំលែក</span></div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact">
-        <small style="color:#9fc4ff;font-weight:800;letter-spacing:1.5px">GET IN TOUCH</small>
-        <h2>ចង់ទាក់ទងមក THEANY?</h2>
-        <p>អាចទាក់ទង និងស្វែងយល់ពីគម្រោងរបស់ THEANY តាមរយៈបណ្តាញខាងក្រោម។</p>
-        <div class="contact-links">
-          <a class="contact-link" href="https://t.me/theany153" target="_blank" rel="noopener">✈️ Telegram <span>@theany153</span></a>
-          <a class="contact-link" href="mailto:vongsokuntheany2@gmail.com">✉️ Email <span>vongsokuntheany2@gmail.com</span></a>
-          <a class="contact-link" href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener">🌐 KhmerSpeak AI <span>បើកគេហទំព័រ</span></a>
-          <div class="contact-link contact-pending">📘 Facebook <span>បន្ថែមតំណ Facebook នៅពេលក្រោយ</span></div>
-          <div class="contact-link contact-pending">📞 Phone <span>បន្ថែមលេខទូរស័ព្ទនៅពេលក្រោយ</span></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 THEANY. រក្សាសិទ្ធិគ្រប់យ៉ាង។</footer>
+  <!-- Interactive Scripts -->
   <script>
-    document.querySelectorAll('.links a').forEach(link=>{
-      link.addEventListener('click',()=>document.querySelector('.links').classList.remove('open'));
+    // Mobile Menu Toggle Logic
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMenu();
+        }
+      });
     });
+
+    // Copy Email Function with Fallback
+    function copyEmail() {
+      const email = "vongsokuntheany2@gmail.com";
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast();
+      } catch (err) {
+        console.error("Failed to copy", err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
   </script>
 </body>
 </html>
