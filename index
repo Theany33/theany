@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEANY | Personal Website</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+}
+header{
+  background:#102544;
+  color:white;
+  padding:22px;
+  text-align:center;
+}
+header h1{font-size:35px;margin:10px}
+nav{
+  background:white;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+}
+nav a{
+  color:#102544;
+  text-decoration:none;
+  margin:8px;
+  font-weight:bold;
+}
+.hero{
+  padding:75px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#173b68,#3986c9);
+  color:white;
+}
+.hero h2{font-size:32px}
+.hero p{font-size:18px}
+.btn{
+  display:inline-block;
+  background:white;
+  color:#173b68;
+  padding:12px 25px;
+  border-radius:25px;
+  text-decoration:none;
+  margin-top:15px;
+}
+section{
+  padding:35px 20px;
+  text-align:center;
+}
+.card{
+  background:white;
+  padding:25px;
+  margin:15px auto;
+  max-width:500px;
+  border-radius:15px;
+  box-shadow:0 3px 15px #0001;
+}
+footer{
+  background:#102544;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>THEANY</h1>
+<p>MY PERSONAL WEBSITE</p>
+</header>
+
+<nav>
+<a href="#home">ទំព័រដើម</a>
+<a href="#about">អំពីខ្ញុំ</a>
+<a href="#gallery">រូបភាព</a>
+<a href="#contact">ទំនាក់ទំនង</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>សូមស្វាគមន៍មកកាន់ THEANY</h2>
+<p>គេហទំព័រផ្ទាល់ខ្លួនរបស់ខ្ញុំ</p>
+<a href="#about" class="btn">ស្វែងយល់បន្ថែម</a>
+</div>
+
+<section id="about">
+<h2>អំពីខ្ញុំ</h2>
+<div class="card">
+<h3>Welcome to THEANY</h3>
+<p>នេះជាគេហទំព័រផ្ទាល់ខ្លួន ដែលបង្កើតឡើងដើម្បីចែករំលែកព័ត៌មាន ចំណេះដឹង និងស្នាដៃផ្សេងៗ។</p>
+</div>
+</section>
+
+<section id="gallery">
+<h2>រូបភាព និងស្នាដៃ</h2>
+<div class="card">
+<p>រូបភាព និងស្នាដៃរបស់ខ្ញុំនឹងបង្ហាញនៅទីនេះ។</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>ទំនាក់ទំនង</h2>
+<div class="card">
+<p>សូមស្វាគមន៍ក្នុងការទាក់ទងមកខ្ញុំ។</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 THEANY. All Rights Reserved.</p>
+<p>My Personal Website</p>
+</footer>
+
+</body>
+</html>
