@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="THEANY - Personal Website">
+  <title>THEANY | Personal Website</title>
+  <style>
+    :root{
+      --navy:#101827; --navy2:#18263b; --blue:#4f8cff;
+      --ink:#172033; --muted:#68758a; --paper:#f5f7fb;
+      --white:#fff; --line:#e7ebf2; --shadow:0 18px 50px rgba(20,35,60,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--paper);color:var(--ink);
+      font-family:system-ui,-apple-system,"Noto Sans Khmer","Khmer OS System",Arial,sans-serif;line-height:1.7}
+    a{color:inherit}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,24,39,.96);
+      backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{max-width:1080px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{font-size:21px;font-weight:850;letter-spacing:2px;text-decoration:none}
+    .brand span{color:#7eb0ff}
+    .links{display:flex;gap:20px;align-items:center}
+    .links a{text-decoration:none;color:#d8e1ef;font-size:14px}
+    .links a:hover{color:#fff}
+    .menu{display:none;border:1px solid #43516a;background:transparent;color:#fff;border-radius:10px;padding:7px 11px;font-size:18px}
+    .hero{background:radial-gradient(circle at 80% 20%,#31588b 0,#1c3557 30%,#101827 72%);
+      color:#fff;padding:82px 20px 88px;overflow:hidden}
+    .hero-inner{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:45px}
+    .eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
+      padding:6px 13px;border-radius:30px;color:#dce9ff;font-size:13px}
+    h1{font-size:clamp(42px,8vw,70px);line-height:1.12;margin:20px 0 12px;letter-spacing:1px}
+    .hero p{color:#d1dced;font-size:18px;max-width:580px;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 19px;font-weight:700}
+    .btn-primary{background:#fff;color:#14233b}
+    .btn-outline{border:1px solid rgba(255,255,255,.35);color:#fff}
+    .profile-card{justify-self:center;width:min(260px,100%);aspect-ratio:1;border-radius:32px;
+      background:linear-gradient(145deg,#7eb0ff,#294d7e);display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.25);box-shadow:0 25px 70px rgba(0,0,0,.25);transform:rotate(3deg)}
+    .profile-card div{width:78%;height:78%;border:1px solid rgba(255,255,255,.35);border-radius:25px;
+      display:grid;place-items:center;background:rgba(16,24,39,.22);font-size:65px;font-weight:900;letter-spacing:5px}
+    main{max-width:1000px;margin:auto;padding:25px 20px 70px}
+    section{padding:48px 0}
+    .section-head{text-align:center;margin-bottom:25px}
+    .section-head small{color:var(--blue);font-weight:800;letter-spacing:1.5px}
+    .section-head h2{font-size:30px;margin:5px 0 7px}
+    .section-head p{color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 9px;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .feature-list{display:grid;gap:12px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#edf4ff;color:#3978d8;
+      display:grid;place-items:center;font-weight:900}
+    .feature strong{display:block}
+    .feature span{font-size:14px;color:var(--muted)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .tile{min-height:150px;border-radius:18px;background:linear-gradient(145deg,#e8f0ff,#d8e3f4);
+      border:1px solid #dce6f5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:18px;color:#31527f}
+    .tile b{font-size:28px}
+    .tile span{font-size:13px;margin-top:6px}
+    .contact{background:var(--navy);color:#fff;border-radius:24px;padding:32px;text-align:center}
+    .contact p{color:#c8d4e5;margin:5px 0 20px}
+    .contact .btn{background:#fff;color:#14233b}
+    .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:680px;margin:22px auto 0;text-align:left}
+    .contact-link{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid rgba(255,255,255,.2);
+      border-radius:13px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:750}
+    .contact-link span{font-size:13px;font-weight:400;color:#c8d4e5;overflow-wrap:anywhere}
+    .contact-link[href]:hover{background:rgba(255,255,255,.14)}
+    .contact-pending{opacity:.78}
+    footer{text-align:center;color:#7c8798;font-size:13px;padding:25px 15px 35px}
+    @media(max-width:700px){
+      .nav{padding:12px 16px}.menu{display:block}
+      .links{display:none;position:absolute;left:12px;right:12px;top:62px;background:#18263b;
+        padding:16px;border:1px solid #34445d;border-radius:14px;flex-direction:column;align-items:stretch;gap:13px}
+      .links.open{display:flex}.links a{padding:4px}
+      .hero{padding:58px 20px 65px}.hero-inner{grid-template-columns:1fr;text-align:center;gap:32px}
+      .hero p{margin:auto}.actions{justify-content:center}.profile-card{width:190px;grid-row:1}
+      .about{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}
+      section{padding:37px 0}.contact{padding:26px 18px}
+    }
+    @media(max-width:390px){.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#home">THE<span>ANY</span></a>
+      <button class="menu" aria-label="បើកម៉ឺនុយ" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+      <div class="links">
+        <a href="#home">ទំព័រដើម</a>
+        <a href="#about">អំពីខ្ញុំ</a>
+        <a href="#gallery">ស្នាដៃ</a>
+        <a href="#contact">ទំនាក់ទំនង</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">PERSONAL WEBSITE</span>
+        <h1>សូមស្វាគមន៍មកកាន់<br>THEANY</h1>
+        <p>កន្លែងផ្ទាល់ខ្លួនសម្រាប់ចែករំលែកគំនិត ចំណេះដឹង និងស្នាដៃថ្មីៗ។</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#about">ស្វែងយល់បន្ថែម</a>
+          <a class="btn btn-outline" href="#contact">ទំនាក់ទំនង</a>
+        </div>
+      </div>
+      <div class="profile-card" aria-label="THEANY monogram"><div>TA</div></div>
+    </div>
+  </div>
+
+  <main>
+    <section id="about">
+      <div class="section-head">
+        <small>ABOUT</small>
+        <h2>អំពី THEANY</h2>
+        <p>សូមស្វាគមន៍មកកាន់គេហទំព័រផ្ទាល់ខ្លួនរបស់ខ្ញុំ</p>
+      </div>
+      <div class="about">
+        <article class="card">
+          <h3>សួស្តី! 👋</h3>
+          <p>នេះជាគេហទំព័រផ្ទាល់ខ្លួនរបស់ THEANY។ ខ្ញុំប្រើគេហទំព័រនេះដើម្បីបង្ហាញព័ត៌មាន ស្នាដៃ និងចែករំលែកអ្វីៗដែលខ្ញុំចាប់អារម្មណ៍។</p>
+        </article>
+        <article class="card feature-list">
+          <div class="feature"><div class="dot">01</div><div><strong>ចែករំលែក</strong><span>គំនិត និងចំណេះដឹងមានប្រយោជន៍</span></div></div>
+          <div class="feature"><div class="dot">02</div><div><strong>បង្ហាញស្នាដៃ</strong><span>គម្រោង និងការងារផ្ទាល់ខ្លួន</span></div></div>
+          <div class="feature"><div class="dot">03</div><div><strong>ភ្ជាប់ទំនាក់ទំនង</strong><span>ជួបមនុស្ស និងបង្កើតឱកាសថ្មីៗ</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <small>MY WORK</small>
+        <h2>ស្នាដៃ និងចំណាប់អារម្មណ៍</h2>
+        <p>តំបន់នេះអាចបន្ថែមរូបភាព និងគម្រោងរបស់អ្នកនៅពេលក្រោយ</p>
+      </div>
+      <div class="gallery">
+        <div class="tile"><b>✦</b><strong>គម្រោង</strong><span>គម្រោងផ្ទាល់ខ្លួន</span></div>
+        <div class="tile"><b>▧</b><strong>រូបភាព</strong><span>រូបភាព និងអនុស្សាវរីយ៍</span></div>
+        <div class="tile"><b>✎</b><strong>គំនិត</strong><span>អត្ថបទ និងការចែករំលែក</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <small style="color:#9fc4ff;font-weight:800;letter-spacing:1.5px">GET IN TOUCH</small>
+        <h2>ចង់ទាក់ទងមក THEANY?</h2>
+        <p>អាចទាក់ទង និងស្វែងយល់ពីគម្រោងរបស់ THEANY តាមរយៈបណ្តាញខាងក្រោម។</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://t.me/theany153" target="_blank" rel="noopener">✈️ Telegram <span>@theany153</span></a>
+          <a class="contact-link" href="mailto:vongsokuntheany2@gmail.com">✉️ Email <span>vongsokuntheany2@gmail.com</span></a>
+          <a class="contact-link" href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener">🌐 KhmerSpeak AI <span>បើកគេហទំព័រ</span></a>
+          <div class="contact-link contact-pending">📘 Facebook <span>បន្ថែមតំណ Facebook នៅពេលក្រោយ</span></div>
+          <div class="contact-link contact-pending">📞 Phone <span>បន្ថែមលេខទូរស័ព្ទនៅពេលក្រោយ</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 THEANY. រក្សាសិទ្ធិគ្រប់យ៉ាង។</footer>
+  <script>
+    document.querySelectorAll('.links a').forEach(link=>{
+      link.addEventListener('click',()=>document.querySelector('.links').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
