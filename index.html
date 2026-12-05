@@ -1,230 +1,975 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="THEANY - Personal Website">
-  <title>THEANY | Personal Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>កម្មវិធី AI និពន្ធចម្រៀងថ្មីៗ & បង្កើត SRT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root{
-      --navy:#101827; --navy2:#18263b; --blue:#4f8cff;
-      --ink:#172033; --muted:#68758a; --paper:#f5f7fb;
-      --white:#fff; --line:#e7ebf2; --shadow:0 18px 50px rgba(20,35,60,.09);
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --ai: #a855f7;
+      --ai-hover: #9333ea;
+      --success: #10b981;
+      --border: #334155;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:82px}
-    body{margin:0;background:var(--paper);color:var(--ink);
-      font-family:system-ui,-apple-system,"Noto Sans Khmer","Khmer OS System",Arial,sans-serif;line-height:1.7}
-    a{color:inherit}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,24,39,.96);
-      backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav{max-width:1080px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .brand{font-size:21px;font-weight:850;letter-spacing:2px;text-decoration:none}
-    .brand span{color:#7eb0ff}
-    .links{display:flex;gap:20px;align-items:center}
-    .links a{text-decoration:none;color:#d8e1ef;font-size:14px}
-    .links a:hover{color:#fff}
-    .menu{display:none;border:1px solid #43516a;background:transparent;color:#fff;border-radius:10px;padding:7px 11px;font-size:18px}
-    .hero{background:radial-gradient(circle at 80% 20%,#31588b 0,#1c3557 30%,#101827 72%);
-      color:#fff;padding:82px 20px 88px;overflow:hidden}
-    .hero-inner{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:45px}
-    .eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
-      padding:6px 13px;border-radius:30px;color:#dce9ff;font-size:13px}
-    h1{font-size:clamp(42px,8vw,70px);line-height:1.12;margin:20px 0 12px;letter-spacing:1px}
-    .hero p{color:#d1dced;font-size:18px;max-width:580px;margin:0}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 19px;font-weight:700}
-    .btn-primary{background:#fff;color:#14233b}
-    .btn-outline{border:1px solid rgba(255,255,255,.35);color:#fff}
-    .profile-card{justify-self:center;width:min(260px,100%);aspect-ratio:1;border-radius:32px;
-      background:linear-gradient(145deg,#7eb0ff,#294d7e);display:grid;place-items:center;
-      border:1px solid rgba(255,255,255,.25);box-shadow:0 25px 70px rgba(0,0,0,.25);transform:rotate(3deg)}
-    .profile-card div{width:78%;height:78%;border:1px solid rgba(255,255,255,.35);border-radius:25px;
-      display:grid;place-items:center;background:rgba(16,24,39,.22);font-size:65px;font-weight:900;letter-spacing:5px}
-    main{max-width:1000px;margin:auto;padding:25px 20px 70px}
-    section{padding:48px 0}
-    .section-head{text-align:center;margin-bottom:25px}
-    .section-head small{color:var(--blue);font-weight:800;letter-spacing:1.5px}
-    .section-head h2{font-size:30px;margin:5px 0 7px}
-    .section-head p{color:var(--muted);margin:0}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
-    .card h3{margin:0 0 9px;font-size:20px}
-    .card p{margin:0;color:var(--muted)}
-    .feature-list{display:grid;gap:12px}
-    .feature{display:flex;gap:12px;align-items:flex-start}
-    .dot{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#edf4ff;color:#3978d8;
-      display:grid;place-items:center;font-weight:900}
-    .feature strong{display:block}
-    .feature span{font-size:14px;color:var(--muted)}
-    
-    /* Gallery & Projects Grid */
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .tile{min-height:190px;border-radius:18px;background:linear-gradient(145deg,#e8f0ff,#d8e3f4);
-      border:1px solid #dce6f5;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      text-align:center;padding:20px;color:#31527f;text-decoration:none;transition:transform .2s, box-shadow .2s}
-    .tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(31,82,127,.15)}
-    .tile-featured{background:linear-gradient(145deg,#18263b,#101827);color:#fff;border-color:#2c4263}
-    .tile-featured span{color:#c8d4e5}
-    .badge{display:inline-block;background:#4f8cff;color:#fff;font-size:11px;font-weight:800;
-      padding:3px 9px;border-radius:20px;margin-bottom:8px;letter-spacing:.5px}
-    .tile b{font-size:30px;margin-bottom:4px}
-    .tile strong{font-size:17px}
-    .tile span{font-size:13px;margin-top:6px;line-height:1.5}
 
-    /* Artwork Grid Section */
-    .artwork-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:20px;margin-top:30px}
-    .art-card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
-    .art-card:hover{transform:translateY(-4px)}
-    .art-card img{width:100%;height:280px;object-fit:cover;display:block}
-    .art-info{padding:16px}
-    .art-info h4{margin:0 0 5px;font-size:17px;color:var(--ink)}
-    .art-info p{margin:0;font-size:13px;color:var(--muted)}
+    * {
+      box-sizing: border-box;
+      font-family: 'Kantumruy Pro', 'Khmer OS Battambang', system-ui, sans-serif;
+    }
 
-    .contact{background:var(--navy);color:#fff;border-radius:24px;padding:32px;text-align:center}
-    .contact p{color:#c8d4e5;margin:5px 0 20px}
-    .contact .btn{background:#fff;color:#14233b}
-    .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:680px;margin:22px auto 0;text-align:left}
-    .contact-link{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid rgba(255,255,255,.2);
-      border-radius:13px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-weight:750}
-    .contact-link span{font-size:13px;font-weight:400;color:#c8d4e5;overflow-wrap:anywhere}
-    .contact-link[href]:hover{background:rgba(255,255,255,.14)}
-    .contact-pending{opacity:.78}
-    footer{text-align:center;color:#7c8798;font-size:13px;padding:25px 15px 35px}
-    @media(max-width:700px){
-      .nav{padding:12px 16px}.menu{display:block}
-      .links{display:none;position:absolute;left:12px;right:12px;top:62px;background:#18263b;
-        padding:16px;border:1px solid #34445d;border-radius:14px;flex-direction:column;align-items:stretch;gap:13px}
-      .links.open{display:flex}.links a{padding:4px}
-      .hero{padding:58px 20px 65px}.hero-inner{grid-template-columns:1fr;text-align:center;gap:32px}
-      .hero p{margin:auto}.actions{justify-content:center}.profile-card{width:190px;grid-row:1}
-      .about{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}
-      section{padding:37px 0}.contact{padding:26px 18px}
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* AI Studio Card */
+    .ai-panel {
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.28), rgba(30, 41, 59, 0.95));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .ai-panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .ai-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag-btn {
+      background: var(--card-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tag-btn:hover {
+      background: var(--border);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-ai {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #ffffff;
+    }
+
+    .btn-gemini {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+
+    .btn-srt {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-html {
+      background: var(--primary);
+      color: #082f49;
+    }
+
+    .btn-copy {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .stats {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .style-prompt-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .style-prompt-text {
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    details.api-box {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    details.api-box summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .api-inner {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 750px) {
+      .api-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--success);
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    #toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="#home">THE<span>ANY</span></a>
-      <button class="menu" aria-label="បើកម៉ឺនុយ" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
-      <div class="links">
-        <a href="#home">ទំព័រដើម</a>
-        <a href="#about">អំពីខ្ញុំ</a>
-        <a href="#gallery">ស្នាដៃ</a>
-        <a href="#contact">ទំនាក់ទំនង</a>
-      </div>
-    </nav>
-  </header>
+  <div class="container">
+    <header>
+      <h1>🤖 កម្មវិធី AI និពន្ធចម្រៀងថ្មីៗ & បង្កើត SRT</h1>
+      <p>ឱ្យ AI និពន្ធចម្រៀងថ្មីដោយស្វ័យប្រវត្តិ ឬកែសម្រួលតាមចិត្ត រួចទាញយកជា <b>.SRT</b> និង <b>.HTML</b></p>
+    </header>
 
-  <div class="hero" id="home">
-    <div class="hero-inner">
-      <div>
-        <span class="eyebrow">PERSONAL WEBSITE</span>
-        <h1>សូមស្វាគមន៍មកកាន់<br>THEANY</h1>
-        <p>កន្លែងផ្ទាល់ខ្លួនសម្រាប់ចែករំលែកគំនិត ចំណេះដឹង និងស្នាដៃថ្មីៗ។</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#about">ស្វែងយល់បន្ថែម</a>
-          <a class="btn btn-outline" href="#contact">ទំនាក់ទំនង</a>
+    <!-- ប្រអប់ AI និពន្ធស្វ័យប្រវត្តិ -->
+    <section class="ai-panel">
+      <h2>
+        <span>✨ AI និពន្ធចម្រៀងស្វ័យប្រវត្តិ (Auto Songwriter)</span>
+        <span class="stats" id="aiStatus">រួចរាល់សម្រាប់និពន្ធ</span>
+      </h2>
+
+      <div class="ai-grid">
+        <div>
+          <label for="aiTopic">ជ្រើសរើសប្រធានបទ</label>
+          <select id="aiTopic" onchange="updateMusicPrompt()">
+            <option value="love">💖 ស្នេហា (Love)</option>
+            <option value="breakup">💔 ការបែកគ្នា (Breakup)</option>
+            <option value="family">🏠 គ្រួសារ (Family)</option>
+            <option value="life">🌟 ក្តីសង្ឃឹម & តស៊ូ (Life)</option>
+          </select>
+        </div>
+        <div>
+          <label for="aiMood">អារម្មណ៍ / ចង្វាក់ភ្លេង</label>
+          <select id="aiMood" onchange="updateMusicPrompt()">
+            <option value="ballad">🎹 មនោសញ្ចេតនាស្រទន់ (Slow Ballad)</option>
+            <option value="sad">🌧️ កំសត់ទឹកភ្នែក (Sad Piano)</option>
+            <option value="acoustic">🎸 កក់ក្តៅជ្រាលជ្រៅ (Acoustic)</option>
+            <option value="pop">🎧 ទាន់សម័យ / R&B (Modern Pop)</option>
+          </select>
+        </div>
+        <div>
+          <label for="aiKeyword">ពាក្យគន្លឹះ ឬឈ្មោះ (ជម្រើសបន្ថែម)</label>
+          <input type="text" id="aiKeyword" placeholder="ឧ. ភ្លៀង, កំពត, នឹកម៉ែ, សុភា..." />
         </div>
       </div>
-      <div class="profile-card" aria-label="THEANY monogram"><div>TA</div></div>
+
+      <div class="actions" style="margin-top: 0;">
+        <button class="btn btn-ai" id="btnAutoAI" onclick="generateOfflineAI()">✨ AI និពន្ធចម្រៀងថ្មី (ប្រើភ្លាមៗ)</button>
+      </div>
+
+      <div class="style-prompt-box">
+        <div>
+          <strong style="color:#38bdf8;">🎼 AI Music Style (សម្រាប់ Suno / Udio):</strong>
+          <span class="style-prompt-text" id="musicStyleText">Emotional Khmer Pop Ballad, soft piano and warm strings, 78 BPM</span>
+        </div>
+        <button class="btn btn-copy" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyStylePrompt()">📋 Copy Style</button>
+      </div>
+
+      <details class="api-box">
+        <summary>🌐 ភ្ជាប់ Google Gemini API Key (ជម្រើសបន្ថែមសម្រាប់និពន្ធតាមសាច់រឿងកាន់តែស៊ីជម្រៅ)</summary>
+        <div class="api-inner">
+          <div>
+            <label for="geminiKey">Gemini API Key (Google AI Studio)</label>
+            <input type="password" id="geminiKey" placeholder="AIzaSy..." />
+          </div>
+          <div>
+            <label for="geminiModel">ម៉ូដែល AI (Model)</label>
+            <input type="text" id="geminiModel" value="gemini-3.8-flash" />
+          </div>
+          <button class="btn btn-gemini" id="btnGeminiAI" onclick="generateWithGemini()">🚀 និពន្ធដោយ Gemini</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- ប៊ូតុងគំរូរហ័ស -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="loadPreset('love', this)">💖 គំរូ៖ ស្នេហា</button>
+      <button class="tab-btn" onclick="loadPreset('breakup', this)">💔 គំរូ៖ ការបែកគ្នា</button>
+      <button class="tab-btn" onclick="loadPreset('family', this)">🏠 គំរូ៖ គ្រួសារ</button>
+      <button class="tab-btn" onclick="loadPreset('blank', this)">✍️ តែងដោយខ្លួនឯង</button>
+    </div>
+
+    <div class="grid">
+      <!-- ផ្នែកតែងនិពន្ធ -->
+      <div class="panel">
+        <h2>
+          <span>📝 អត្ថបទចម្រៀង</span>
+          <span class="stats" id="lineCount">០ បន្ទាត់</span>
+        </h2>
+
+        <div class="row">
+          <div>
+            <label for="songTitle">ចំណងជើងបទចម្រៀង</label>
+            <input type="text" id="songTitle" placeholder="បញ្ចូលចំណងជើង..." oninput="updateSRT()" />
+          </div>
+          <div>
+            <label for="songTopic">ប្រធានបទ</label>
+            <select id="songTopic">
+              <option value="ស្នេហា">ស្នេហា</option>
+              <option value="ការបែកគ្នា">ការបែកគ្នា</option>
+              <option value="គ្រួសារ">គ្រួសារ</option>
+              <option value="ក្តីសង្ឃឹម">ក្តីសង្ឃឹម & តស៊ូ</option>
+              <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+            </select>
+          </div>
+        </div>
+
+        <label>បន្ថែមទម្រង់បទចម្រៀងរហ័ស៖</label>
+        <div class="tag-bar">
+          <button type="button" class="tag-btn" onclick="insertTag('[Verse 1]')">+ [Verse 1]</button>
+          <button type="button" class="tag-btn" onclick="insertTag('[Pre-Chorus]')">+ [Pre-Chorus]</button>
+          <button type="button" class="tag-btn" onclick="insertTag('[Chorus]')">+ [Chorus]</button>
+          <button type="button" class="tag-btn" onclick="insertTag('[Verse 2]')">+ [Verse 2]</button>
+          <button type="button" class="tag-btn" onclick="insertTag('[Bridge]')">+ [Bridge]</button>
+          <button type="button" class="tag-btn" onclick="insertTag('[Outro]')">+ [Outro]</button>
+        </div>
+
+        <label for="lyricsInput">ទំនុកច្រៀង (១ បន្ទាត់ សម្រាប់អក្សរ Subtitle ១ ឃ្លា)</label>
+        <textarea id="lyricsInput" rows="13" placeholder="សរសេរទំនុកច្រៀង ឬចុចប៊ូតុង AI នៅខាងលើ..." oninput="updateSRT()"></textarea>
+
+        <div class="actions">
+          <button class="btn btn-html" onclick="downloadSongHTML()">⬇️ Download ចម្រៀង (.HTML)</button>
+          <button class="btn btn-copy" onclick="copyText('lyricsInput', 'បាន Copy ទំនុកច្រៀង!')">📋 Copy ទំនុកច្រៀង</button>
+        </div>
+      </div>
+
+      <!-- ផ្នែកបង្កើត SRT -->
+      <div class="panel">
+        <h2>🎬 ទម្រង់ឯកសារ SRT (Subtitle)</h2>
+
+        <div class="row">
+          <div>
+            <label for="secPerLine">រយៈពេលក្នុង ១ បន្ទាត់ (វិនាទី)</label>
+            <input type="number" id="secPerLine" value="5" min="1" max="30" step="0.5" oninput="updateSRT()" />
+          </div>
+          <div>
+            <label for="startOffset">ចាប់ផ្តើមពីវិនាទីទី</label>
+            <input type="number" id="startOffset" value="0" min="0" max="600" step="0.5" oninput="updateSRT()" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="skipTags" checked onchange="updateSRT()" />
+          រំលងបន្ទាត់ [...] ដូចជា [Chorus] ពេលបង្កើត SRT
+        </label>
+
+        <label for="srtPreview">មើលកូដ SRT ជាមុន៖</label>
+        <textarea id="srtPreview" rows="13" readonly></textarea>
+
+        <div class="actions">
+          <button class="btn btn-srt" onclick="downloadSRT()">⬇️ Download .SRT</button>
+          <button class="btn btn-copy" onclick="copyText('srtPreview', 'បាន Copy កូដ SRT!')">📋 Copy SRT</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <main>
-    <section id="about">
-      <div class="section-head">
-        <small>ABOUT</small>
-        <h2>អំពី THEANY</h2>
-        <p>សូមស្វាគមន៍មកកាន់គេហទំព័រផ្ទាល់ខ្លួនរបស់ខ្ញុំ</p>
-      </div>
-      <div class="about">
-        <article class="card">
-          <h3>សួស្តី! 👋</h3>
-          <p>នេះជាគេហទំព័រផ្ទាល់ខ្លួនរបស់ THEANY។ ខ្ញុំប្រើគេហទំព័រនេះដើម្បីបង្ហាញព័ត៌មាន ស្នាដៃ និងចែករំលែកអ្វីៗដែលខ្ញុំចាប់អារម្មណ៍។</p>
-        </article>
-        <article class="card feature-list">
-          <div class="feature"><div class="dot">01</div><div><strong>ចែករំលែក</strong><span>គំនិត និងចំណេះដឹងមានប្រយោជន៍</span></div></div>
-          <div class="feature"><div class="dot">02</div><div><strong>បង្ហាញស្នាដៃ</strong><span>គម្រោង និងការងារផ្ទាល់ខ្លួន</span></div></div>
-          <div class="feature"><div class="dot">03</div><div><strong>ភ្ជាប់ទំនាក់ទំនង</strong><span>ជួបមនុស្ស និងបង្កើតឱកាសថ្មីៗ</span></div></div>
-        </article>
-      </div>
-    </section>
+  <div id="toast">បានរក្សាទុក!</div>
 
-    <section id="gallery">
-      <div class="section-head">
-        <small>MY WORK</small>
-        <h2>ស្នាដៃ និងគម្រោង</h2>
-        <p>គម្រោង AI ស្នាដៃឌីជីថល និងការរចនារូបភាពផ្សេងៗ</p>
-      </div>
-      
-      <div class="gallery">
-        <a class="tile tile-featured" href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener">
-          <span class="badge">AI TTS 2.0</span>
-          <b>🎙️</b>
-          <strong>Khmer Voice Studio</strong>
-          <span>បង្កើតសំឡេង AI ខ្មែរ (នារី បុរស កុមារ) កម្រិតច្បាស់ខ្ពស់ 24kHz WAV</span>
-        </a>
-        <a class="tile" href="https://khmerspeak-ai.ai.studio" target="_blank" rel="noopener">
-          <b>🎨</b>
-          <strong>KhmerSpeak AI រចនារូបភាព</strong>
-          <span>បង្កើត និងរចនារូបភាពបែបច្នៃប្រឌិតដោយប្រើបច្ចេកវិទ្យា AI</span>
-        </a>
-        <div class="tile">
-          <b>✎</b>
-          <strong>គំនិត & អត្ថបទ</strong>
-          <span>ការចែករំលែកបទពិសោធន៍ និងចំណេះដឹងផ្សេងៗ</span>
-        </div>
-      </div>
-
-      <!-- Digital Art & Sticker Packs Showcase -->
-      <div class="artwork-grid">
-        <div class="art-card">
-          <img src="1000014777.png" alt="Yafy Bigo Live Artwork">
-          <div class="art-info">
-            <h4>Yafy Bigo Live</h4>
-            <p>ស្នាដៃរចនារូបភាពបែប Live Streaming និងសិល្បៈឌីជីថល</p>
-          </div>
-        </div>
-        <div class="art-card">
-          <img src="1000014139.png" alt="Khmer Heritage & Angkor Wat Art">
-          <div class="art-info">
-            <h4>ប្រាសាទអង្គរវត្ត & វប្បធម៌ខ្មែរ</h4>
-            <p>ការច្នៃប្រឌិតរូបភាពតួអង្គក្នុងសម្លៀកបំពាក់ប្រពៃណីនៅមុខប្រាសាទបុរាណ</p>
-          </div>
-        </div>
-        <div class="art-card">
-          <img src="1000013436.png" alt="Telegram Sticker Packs">
-          <div class="art-info">
-            <h4>Telegram Sticker Pack</h4>
-            <p>កម្រងស្ទីគ័រឌីជីថលបង្ហាញពីអារម្មណ៍ និងកាយវិការផ្សេងៗ</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="contact">
-        <small style="color:#9fc4ff;font-weight:800;letter-spacing:1.5px">GET IN TOUCH</small>
-        <h2>ចង់ទាក់ទងមក THEANY?</h2>
-        <p>អាចទាក់ទង និងស្វែងយល់ពីគម្រោងរបស់ THEANY តាមរយៈបណ្តាញខាងក្រោម។</p>
-        <div class="contact-links">
-          <a class="contact-link" href="https://t.me/theany153" target="_blank" rel="noopener">✈️ Telegram <span>@theany153</span></a>
-          <a class="contact-link" href="mailto:vongsokuntheany2@gmail.com">✉️ Email <span>vongsokuntheany2@gmail.com</span></a>
-          <div class="contact-link contact-pending">📘 Facebook <span>បន្ថែមតំណ Facebook នៅពេលក្រោយ</span></div>
-          <div class="contact-link contact-pending">📞 Phone <span>បន្ថែមលេខទូរស័ព្ទនៅពេលក្រោយ</span></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 THEANY. រក្សាសិទ្ធិគ្រប់យ៉ាង។</footer>
   <script>
-    document.querySelectorAll('.links a').forEach(link=>{
-      link.addEventListener('click',()=>document.querySelector('.links').classList.remove('open'));
-    });
+    // ឃ្លាំងទិន្នន័យ AI និពន្ធចម្រៀងស្វ័យប្រវត្តិ (Offline AI Engine)
+    const aiBank = {
+      love: {
+        label: "ស្នេហា",
+        titles: ["ដង្ហើមស្នេហ៍ក្បែរអូន", "ពន្លឺស្នេហ៍ក្រោមមេឃតែមួយ", "កំណត់ត្រាបេះដូង", "សន្យាមិនប្រែ", "ញញឹមក្នុងក្តីសុបិន"],
+        verse1: [
+          "ព្រឹកឡើងឃើញពន្លឺថ្ងៃ ចាំងចូលតាមបង្អួចក្បែរខ្នើយ\nបេះដូងដែលធ្លាប់ឯកា ក៏ប្រែល្ហែល្ហើយ\nតាំងពីមានវត្តមានអូន ចូលមកក្នុងជីវិត\nគ្រប់វេលាដែលបងនឹក គឺនឹកតែដួងចិត្ត",
+          "ពេលសម្លឹងមើលកែវភ្នែកអូន បងឃើញពិភពលោកស្រស់បំព្រង\nទុក្ខកង្វល់ទាំងប៉ុន្មាន ក៏រសាត់បាត់អស់ម្តងៗ\nស្នាមញញឹមដ៏ផ្អែមល្ហែម ដូចទឹកសន្សើមពេលព្រឹក\nធ្វើឱ្យបេះដូងបងនេះ លួចស្រឡាញ់កាន់តែជ្រៅ",
+          "មេឃរាត្រីមានផ្កាយរាប់លាន តែពន្លឺចាំងមិនដល់រូបអូន\nភាពទន់ភ្លន់របស់ស្រី ដក់ជាប់ក្នុងចិត្តបងដូចសុបិន\nមិនថាទៅដល់ទីណា ក៏បងចងចាំគ្រប់ពាក្យសម្តី\nព្រោះអូនជាមនុស្សពិសេស ដែលបងតាមរកពេញមួយជីវិត"
+        ],
+        preChorus: [
+          "ទោះបីផ្លូវដើរមានភ្លៀងធ្លាក់ ឬព្យុះបក់បោកយ៉ាងណា\nសូមកាន់ដៃបងឱ្យជាប់ កុំព្រួយកុំខ្លាចឡើយណា",
+          "គ្មានអ្វីអាចបំបែកយើងទាំងពីរ ឱ្យឃ្លាតឆ្ងាយពីគ្នាបានទេ\nបេះដូងបងប្រគល់ឱ្យអូន ថែរក្សាជារៀងរហូត"
+        ],
+        chorus: [
+          "ព្រោះអូនគឺជាដង្ហើម ជាក្តីសង្ឃឹមគ្រប់យ៉ាង\nមានអូននៅក្បែរជានិច្ច ជីវិតដូចត្រូវបានសាង\nមិនសន្យាផ្កាយលើមេឃ តែសន្យាថែដល់ចាស់\nស្នេហ៍ពិតមិនប្រែផ្លាស់ មានតែអូនម្នាក់គត់ក្នុងបេះដូង",
+          "សូមអរគុណទេវតា ដែលនាំអូនមកជួបបង\nស្នេហ៍យើងនឹងក្លាយជាបទចម្រៀង ដ៏ពិរោះគ្រប់កន្លង\nទោះពេលវេលាដើរទៅមុខ សក់ប្រែពណ៌សយ៉ាងណា\nក៏បងនៅតែស្រឡាញ់អូន ដូចថ្ងៃដំបូងដែលយើងជួបគ្នា",
+          "មានអូននៅក្បែរ គឺគ្រប់គ្រាន់សម្រាប់បងហើយ\nមិនប្រាថ្នាអ្វីផ្សេង ក្រៅពីក្តីសុខយើងទាំងពីរ\nចាប់ដៃគ្នាឆ្លងកាត់ គ្រប់រដូវកាលនៃជីវិត\nសាងគ្រួសារតូចមួយ ពោរពេញដោយស្នាមញញឹមពិត"
+        ],
+        verse2: [
+          "សំឡេងសើចដ៏ស្រទន់ ធ្វើឱ្យបងភ្លេចទុក្ខា\nគ្រប់ពាក្យសម្តីផ្អែមល្ហែម ដក់ជាប់ក្នុងចិន្តា\nចង់សាងគ្រួសារតូចមួយ មានសុភមង្គលសាន្តត្រាណ\nដំណើរជីវិតរួមគ្នា គ្មានថ្ងៃបំភ្លេចបាន",
+          "រាល់ពេលមានអូនក្បែរដៃ ថ្ងៃធម្មតាក៏ក្លាយជាថ្ងៃពិសេស\nបងចង់រក្សាគ្រប់វិនាទី ទុកក្នុងប្រអប់ការចងចាំ\nបើថ្ងៃណាអូនហត់នឿយ សូមផ្អែកលើស្មាបងចុះណា\nបងនឹងនៅទីនេះជានិច្ច ចាំការពាររូបអូន"
+        ],
+        bridge: [
+          "ទោះថ្ងៃស្អែកប្រែប្រួល ក៏ដៃនេះមិនលែងឡើយ\nក្តីស្នេហ៍បងប្រគល់ឱ្យអូន អស់ពីដួងចិត្តហើយ",
+          "ព្យុះភ្លៀងនឹងរសាត់បាត់ នៅសល់តែមេឃស្រឡះ\nដូចចិត្តស្មោះរបស់បង ដែលមានចំពោះអូនជាក់ច្បាស់"
+        ],
+        outro: [
+          "មានតែអូន... គ្រប់ដង្ហើមដក គឺមានតែអូន",
+          "ស្នេហ៍យើងទាំងពីរ... នឹងគង់វង្សជារៀងរហូត"
+        ],
+        kwLine: (kw) => `គ្រប់ពេលដែលនឹកដល់ «${kw}» បេះដូងបងក៏ញញឹមដោយមិនដឹងខ្លួន`
+      },
+
+      breakup: {
+        label: "ការបែកគ្នា",
+        titles: ["សល់ត្រឹមការចងចាំ", "ទឹកភ្នែកក្រោយខ្នង", "ពាក្យលាមិនចង់ឮ", "បេះដូងប្រេះស្រាំ", "ស្នេហ៍ត្រឹមស្រមោល"],
+        verse1: [
+          "យប់ជ្រៅស្តាប់សំឡេងភ្លៀង ធ្លាក់ស្រក់លើស្លឹកឈើ\nមេឃងងឹតគ្មានពន្លឺ ដូចចិត្តបងកំពុងតែឈឺ\nធ្លាប់សន្យាថាមិនលែងដៃ ទោះថ្ងៃណាក៏ដោយ\nហេតុអ្វីពេលនេះអូនដើរចេញ ទុកឱ្យបងឈរម្នាក់ឯងក្រោយ?",
+          "កៅអីទទេក្បែរដៃ រំលឹករឿងរ៉ាវគ្រាមុន\nសំឡេងសើចធ្លាប់បន្លឺឡើង ពេលនេះស្ងាត់ឈឹងបាត់សូន្យ\nបងអង្គុយមើលរូបថតចាស់ ទាំងទឹកភ្នែកហូរមិនដឹងខ្លួន\nមិននឹកស្មានថាស្នេហាយើង ត្រូវបញ្ចប់ដោយភាពស្ងៀមស្ងាត់",
+          "ខ្យល់រងារបក់មកប៉ះកាយ នាំយកក្លិនអតីតកាល\nការចងចាំល្អៗទាំងឡាយ ប្រែជាដំបៅឈឺចាប់\nប្រឹងបំភ្លេចប៉ុណ្ណា រឹតតែនឹកឃើញកាន់តែខ្លាំង\nសួរខ្លួនឯងរាល់ថ្ងៃ តើបងខុសត្រង់ណា?"
+        ],
+        preChorus: [
+          "ពាក្យលាត្រឹមមួយម៉ាត់ ធ្វើឱ្យផែនដីបងស្ងាត់ឈឹង\nបេះដូងស្ទើរប្រេះស្រាំ ព្រោះនឹកមិនដល់ថានឹងមានរឿងអញ្ចឹង",
+          "ប្រឹងញញឹមទាំងទឹកភ្នែក ដើម្បីកុំឱ្យអូនពិបាកចិត្ត\nទាំងដែលក្នុងទ្រូងពេលនេះ ឈឺចាប់ស្ទើរគ្មានដង្ហើមដក"
+        ],
+        chorus: [
+          "សល់ត្រឹមការចងចាំ និងអនុស្សាវរីយ៍គ្រាកន្លង\nដៃធ្លាប់កាន់គ្នាយ៉ាងណែន ពេលនេះបែរជាបាត់សូន្យឈឹង\nសុំទោសដែលកន្លងមក មិនអាចថែរក្សាស្នេហ៍ឱ្យគង់វង្ស\nចុងក្រោយសល់ត្រឹមមនុស្សឯកា ឱបការឈឺចាប់ម្នាក់ឯងដដែល",
+          "បើអាចត្រឡប់ពេលវេលា តើអូនព្រមស្តាប់បងម្តងទៀតទេ?\nឬក៏ក្នុងចិត្តអូនពេលនេះ លែងមានកន្លែងសម្រាប់បងហើយ\nទោះឈឺចាប់ប៉ុណ្ណា ក៏បងព្រមទទួលយកការពិត\nជូនពរឱ្យអូនដើរផ្លូវថ្មី ជួបតែក្តីសុខដូចបំណង",
+          "ទឹកភ្នែកហូរកាត់ថ្ពាល់ ជំនួសឱ្យពាក្យស្តីបន្ទោស\nព្រោះដឹងថាស្នេហាមិនអាចបង្ខំ ចិត្តមនុស្សដែលចង់ដើរចេញ\nចងចាំទុកចុះណា ថាមានមនុស្សម្នាក់ធ្លាប់ស្រឡាញ់អូនអស់ពីចិត្ត\nទោះថ្ងៃនេះយើងក្លាយជាអ្នកដទៃ ក៏បងមិនដែលស្តាយក្រោយ"
+        ],
+        verse2: [
+          "ផ្លូវដែលយើងធ្លាប់ដើរ ឥឡូវនៅសល់តែស្រមោល\nបងដើរកាត់កន្លែងចាស់ ទោះដឹងថាគ្មានអ្នកណាមកទទួល\nជូនពរឱ្យអូនជួបក្តីសុខ ជាមួយមនុស្សថ្មីដែលអូនជ្រើស\nចំណែកបងសុំពេលវេលា ព្យាបាលបេះដូងដែលប្រេះស្រាំ",
+          "សារដែលធ្លាប់ផ្ញើរកគ្នា បងនៅអានឡើងវិញរាល់យប់\nសង្ឃឹមថាថ្ងៃមួយអាចដោះលែង ចិត្តខ្លួនឯងឱ្យរួចផុត\nរៀនរស់នៅម្នាក់ឯងឡើងវិញ ទោះដឹងថាវាមិនងាយស្រួល\nតែពេលវេលានឹងជួយបំបាត់ ភាពឈឺចាប់នេះបន្តិចម្តងៗ"
+        ],
+        bridge: [
+          "សូមអរគុណសម្រាប់ពេលវេលា ដែលយើងធ្លាប់ចែករំលែក\nទោះចុងក្រោយត្រូវបែក តែអនុស្សាវរីយ៍នៅតែមានតម្លៃ",
+          "លាហើយក្តីស្នេហ៍ចាស់ លាហើយមនុស្សដែលបងធ្លាប់ស្រឡាញ់\nថ្ងៃនេះបងព្រមដោះលែង ឱ្យអូនហោះហើរទៅរកមេឃថ្មី"
+        ],
+        outro: [
+          "សល់ត្រឹមទឹកភ្នែក... និងការចងចាំដែលគ្មានថ្ងៃរលុប",
+          "ថែខ្លួនផងណា... មនុស្សដែលបងធ្លាប់ស្រឡាញ់បំផុត"
+        ],
+        kwLine: (kw) => `រាល់ពេលឃើញ «${kw}» ការចងចាំចាស់ៗក៏ត្រឡប់មកវិញធ្វើឱ្យឈឺចាប់`
+      },
+
+      family: {
+        label: "គ្រួសារ",
+        titles: ["ផ្ទះដ៏កក់ក្តៅ", "កម្លាំងចិត្តពីម៉ែឪ", "នឹកបាយមួយពេលជុំគ្នា", "ម្លប់ត្រជាក់នៃគ្រួសារ", "ដំណើរត្រឡប់ទៅផ្ទះ"],
+        verse1: [
+          "ចេញពីផ្ទះមកឆ្ងាយ ដើម្បីរកក្តីសុបិន\nជួបរឿងហត់នឿយរាប់ម៉ឺន តែមិនដែលហ៊ានប្រាប់ម៉ែឪឡើយ\nពេលយប់មើលរូបថតគ្រួសារ ទឹកភ្នែកក៏ហូរមករឿយៗ\nនឹកបាយមួយពេលជុំគ្នា ដែលធ្លាប់សើចសប្បាយកាលពីមុន",
+          "ក្នុងទីក្រុងដ៏ធំទូលាយ តែបេះដូងបែរជាឯកា\nនឹកដល់សំឡេងម៉ែហៅញ៉ាំបាយ និងសំណើចរបស់ពុក\nញើសឈាមដែលកូនតស៊ូ គឺដើម្បីស្នាមញញឹមអ្នកផ្ទះ\nទោះលំបាកយ៉ាងណា ក៏កូនមិនបោះបង់ចោលឡើយ",
+          "រដូវវស្សាធ្លាក់ភ្លៀងមក ធ្វើឱ្យនឹកដល់ដំបូលផ្ទះចាស់\nដៃម៉ែធ្លាប់បោសអង្អែលក្បាល ពេលកូនឈឺម្តងៗ\nកាលនៅតូចចង់ឆាប់ធំ ដើម្បីចេញទៅរកសេរីភាព\nដល់ពេលធំឡើងទើបដឹងថា គ្មានកន្លែងណាកក់ក្តៅស្មើផ្ទះយើង"
+        ],
+        preChorus: [
+          "សំឡេងទូរសព្ទម៉ែតេសួរ «កូនសុខទុក្ខយ៉ាងណាដែរ?»\nត្រឹមមួយប្រយោគនោះហើយ ធ្វើឱ្យកូនកក់ក្តៅក្នុងចិត្តឥតល្ហែ",
+          "ទោះបាត់បង់អ្វីគ្រប់យ៉ាង តែនៅមានគ្រួសារឈរពីក្រោយ\nភាពកក់ក្តៅគ្មានលក្ខខណ្ឌ ផ្តល់កម្លាំងឱ្យកូនក្រោកឈរឡើងវិញ"
+        ],
+        chorus: [
+          "គ្រួសារគឺជាកម្លាំងចិត្ត ជាពន្លឺក្នុងថ្ងៃងងឹត\nទោះពិភពលោកខាងក្រៅ ឃោរឃៅដាក់កូនយ៉ាងណា\nមានដំបូលផ្ទះដ៏កក់ក្តៅ រង់ចាំកូនត្រឡប់ទៅវិញគ្រប់វេលា\nស្នាមញញឹមពុកម៉ែ និងបងប្អូន គឺជាទ្រព្យធំបំផុតក្នុងជីវិតកូន",
+          "ទ្រព្យសម្បត្តិមានហើយអាចបាត់ តែគុណម៉ែឪគ្មានថ្ងៃសងរួច\nសូមអរគុណដែលលោកទាំងទ្វេ លះបង់គ្រប់យ៉ាងដើម្បីកូន\nជីវិតនេះមានន័យបំផុត ពេលឃើញគ្រួសារជុំគ្នាសុខសាន្ត\nនេះហើយជាសុភមង្គលពិត ដែលមាសប្រាក់ទិញមិនបានឡើយ"
+        ],
+        verse2: [
+          "សក់ពុកម៉ែចាប់ផ្តើមស្កូវ ពីមួយថ្ងៃទៅមួយថ្ងៃ\nកូនខំប្រឹងតស៊ូគ្រប់យ៉ាង ដើម្បីសងគុណលោកទាំងទ្វេឱ្យទាន់ថ្ងៃ\nទោះមិនមែនជាអ្នកមានទ្រព្យសម្បត្តិ ស្តុកស្តម្ភដូចគេ\nតែមានសេចក្តីស្រឡាញ់ពេញផ្ទះ នោះហើយគឺជាសុភមង្គលពិត",
+          "បងប្អូនទោះពេលខ្លះឈ្លោះគ្នា តែក្នុងចិត្តនៅតែបារម្ភ\nពេលមានទុក្ខធំម្តងៗ គឺមានតែឈាមជ័រយើងជួយគ្នា\nសន្យានឹងថែរក្សាចំណងគ្រួសារ ឱ្យរឹងមាំជារៀងរហូត\nមិនឱ្យចម្ងាយផ្លូវ មកកាត់ផ្តាច់ក្តីស្រឡាញ់នេះបានទេ"
+        ],
+        bridge: [
+          "សូមជូនពរឱ្យពុកម៉ែ មានសុខភាពល្អរឹងមាំ\nរស់នៅជាម្លប់ត្រជាក់ ដល់កូនចៅរៀងរហូតទៅ",
+          "ចាំបន្តិចណាម៉ែណាពុក កូនជិតត្រឡប់ទៅផ្ទះវិញហើយ\nទៅឱបលោកទាំងទ្វេឱ្យណែន ប្រាប់ថាកូននឹកផ្ទះខ្លាំងណាស់"
+        ],
+        outro: [
+          "គ្រួសារ... ជាផ្ទះនៃបេះដូងកូនជារៀងរហូត",
+          "ស្រឡាញ់ពុកម៉ែ និងបងប្អូន... អស់ពីបេះដូង"
+        ],
+        kwLine: (kw) => `ទោះនៅឆ្ងាយយ៉ាងណា ក៏កូនមិនភ្លេច «${kw}» ដែលជាក្តីសុខដំបូងក្នុងផ្ទះយើង`
+      },
+
+      life: {
+        label: "ក្តីសង្ឃឹម & តស៊ូ",
+        titles: ["ថ្ងៃថ្មីនៃជីវិត", "ក្រោកឈរឡើងវិញ", "ផ្លូវឆ្ពោះទៅកាន់សុបិន", "កុំបោះបង់"],
+        verse1: [
+          "ដួលច្រើនដងលើផ្លូវជីវិត ជង្គង់មានស្នាមរបួស\nអ្នកដទៃអាចមើលស្រាល ឬគិតថាយើងមិនអាចទៅរួច\nតែក្នុងបេះដូងនៅមានភ្លើង នៃក្តីសុបិនដ៏មោះមុត\nដរាបណានៅមានដង្ហើម គឺនៅមានឱកាសចាប់ផ្តើមថ្មី",
+          "ព្រឹកនេះពន្លឺថ្ងៃរះឡើង នាំមកនូវក្តីសង្ឃឹមថ្មី\nទុករឿងសោកសៅពីម្សិលមិញ ឱ្យរសាត់តាមខ្យល់ទៅចុះ\nជីវិតគឺជាការតស៊ូ គ្មានជ័យជម្នះណាបានមកដោយស្រួល\nជូតទឹកភ្នែកហើយញញឹម ដើរបន្តទៅមុខទៀត"
+        ],
+        preChorus: [
+          "ទោះយឺតបន្តិចក៏មិនថ្វី សំខាន់គឺយើងមិនឈប់ដើរ\nក្រោយភ្លៀងធ្លាក់មេឃនឹងស្រឡះ ឥន្ទធនូនឹងលេចឡើង"
+        ],
+        chorus: [
+          "កុំបោះបង់ក្តីសុបិន ទោះពិភពលោកប្រែជាងងឹត\nពន្លឺពិតប្រាកដ កើតចេញពីកម្លាំងចិត្តខ្លួនឯង\nហត់អាចសម្រាកបាន តែហាមដាច់ខាតពាក្យថាបរាជ័យ\nថ្ងៃណាមួយយើងនឹងឈរលើកំពូលភ្នំ ញញឹមមើលអតីតកាលដោយមោទនភាព"
+        ],
+        verse2: [
+          "រាល់ឧបសគ្គដែលជួបប្រទះ គឺជាមេរៀនបង្រៀនឱ្យរឹងមាំ\nកុំប្រៀបធៀបខ្លួនឯងនឹងអ្នកណា ព្រោះផ្ការីកតាមរដូវកាល\nជឿជាក់លើដំណើររបស់ខ្លួន ហើយខំប្រឹងឱ្យអស់ពីលទ្ធភាព\nជោគជ័យកំពុងរង់ចាំ មនុស្សដែលមិនព្រមចុះចាញ់"
+        ],
+        bridge: [
+          "ដកដង្ហើមឱ្យវែង ហើយប្រាប់ខ្លួនឯងថា «ខ្ញុំអាចធ្វើបាន»\nថ្ងៃស្អែកនឹងល្អប្រសើរជាងថ្ងៃនេះជាក់ជាមិនខាន"
+        ],
+        outro: [
+          "តស៊ូឡើង... ពន្លឺជោគជ័យនៅមិនឆ្ងាយទៀតទេ"
+        ],
+        kwLine: (kw) => `យក «${kw}» ធ្វើជាកម្លាំងចិត្ត បន្តដំណើរទៅមុខកុំបោះបង់`
+      }
+    };
+
+    const moodStyles = {
+      ballad: "Emotional Khmer Pop Ballad, soft piano and warm strings, soulful vocals, 76 BPM",
+      sad: "Melancholic Khmer Sad Ballad, solo piano, gentle violin, tearful emotional vocals, 70 BPM",
+      acoustic: "Warm Khmer Acoustic Folk, fingerstyle acoustic guitar, light cajon, intimate vocals, 88 BPM",
+      pop: "Modern Khmer R&B Pop, smooth synth pads, groovy drum beat, catchy melody, 102 BPM"
+    };
+
+    const presets = {
+      love: {
+        title: "កំណត់ត្រាស្នេហ៍",
+        topic: "ស្នេហា",
+        lyrics: `[Verse 1]\n${aiBank.love.verse1[0]}\n\n[Pre-Chorus]\n${aiBank.love.preChorus[0]}\n\n[Chorus]\n${aiBank.love.chorus[0]}\n\n[Verse 2]\n${aiBank.love.verse2[0]}\n\n[Bridge]\n${aiBank.love.bridge[0]}`
+      },
+      breakup: {
+        title: "សល់ត្រឹមការចងចាំ",
+        topic: "ការបែកគ្នា",
+        lyrics: `[Verse 1]\n${aiBank.breakup.verse1[0]}\n\n[Pre-Chorus]\n${aiBank.breakup.preChorus[0]}\n\n[Chorus]\n${aiBank.breakup.chorus[0]}\n\n[Verse 2]\n${aiBank.breakup.verse2[0]}`
+      },
+      family: {
+        title: "ផ្ទះដ៏កក់ក្តៅ",
+        topic: "គ្រួសារ",
+        lyrics: `[Verse 1]\n${aiBank.family.verse1[0]}\n\n[Pre-Chorus]\n${aiBank.family.preChorus[0]}\n\n[Chorus]\n${aiBank.family.chorus[0]}\n\n[Verse 2]\n${aiBank.family.verse2[0]}\n\n[Bridge]\n${aiBank.family.bridge[0]}`
+      },
+      blank: {
+        title: "បទចម្រៀងថ្មីរបស់ខ្ញុំ",
+        topic: "ផ្សេងៗ",
+        lyrics: "[Verse 1]\n\n[Chorus]\n"
+      }
+    };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function updateMusicPrompt() {
+      const mood = document.getElementById('aiMood').value;
+      const topic = document.getElementById('aiTopic').value;
+      const topicTag = topic === 'breakup' ? 'heartbreak theme' : topic === 'family' ? 'family love theme' : topic === 'life' ? 'inspirational theme' : 'romantic love theme';
+      document.getElementById('musicStyleText').textContent = `${moodStyles[mood]}, ${topicTag}`;
+    }
+
+    function generateOfflineAI() {
+      const topicKey = document.getElementById('aiTopic').value;
+      const keyword = document.getElementById('aiKeyword').value.trim();
+      const statusEl = document.getElementById('aiStatus');
+      const btn = document.getElementById('btnAutoAI');
+
+      btn.disabled = true;
+      statusEl.textContent = "⏳ AI កំពុងនិពន្ធចម្រៀងថ្មី...";
+
+      setTimeout(() => {
+        const bank = aiBank[topicKey];
+        let title = pickRandom(bank.titles);
+        if (keyword) {
+          title = `${title} (${keyword})`;
+        }
+
+        const v1 = pickRandom(bank.verse1);
+        const pre = pickRandom(bank.preChorus);
+        const ch = pickRandom(bank.chorus);
+        const v2 = pickRandom(bank.verse2);
+        const br = pickRandom(bank.bridge);
+        const out = pickRandom(bank.outro);
+
+        const kwInsert = keyword ? `\n${bank.kwLine(keyword)}` : '';
+
+        const composed = `[Verse 1]\n${v1}${kwInsert}\n\n[Pre-Chorus]\n${pre}\n\n[Chorus]\n${ch}\n\n[Verse 2]\n${v2}\n\n[Bridge]\n${br}\n\n[Outro]\n${out}`;
+
+        document.getElementById('songTitle').value = title;
+        document.getElementById('songTopic').value = bank.label;
+        document.getElementById('lyricsInput').value = composed;
+
+        updateMusicPrompt();
+        updateSRT();
+
+        btn.disabled = false;
+        statusEl.textContent = "✅ និពន្ធចប់រួចរាល់!";
+        showToast("AI បាននិពន្ធចម្រៀងថ្មីជូនអ្នករួចរាល់!");
+      }, 350);
+    }
+
+    async function generateWithGemini() {
+      const apiKey = document.getElementById('geminiKey').value.trim();
+      const model = document.getElementById('geminiModel').value.trim() || 'gemini-3.8-flash';
+      const topicKey = document.getElementById('aiTopic').value;
+      const moodKey = document.getElementById('aiMood').value;
+      const keyword = document.getElementById('aiKeyword').value.trim();
+      const statusEl = document.getElementById('aiStatus');
+      const btn = document.getElementById('btnGeminiAI');
+
+      if (!apiKey) {
+        showToast("សូមបញ្ចូល Gemini API Key ជាមុនសិន!");
+        return;
+      }
+
+      const topicLabel = aiBank[topicKey].label;
+      const moodLabel = document.getElementById('aiMood').selectedOptions[0].text;
+
+      const prompt = `អ្នកគឺជាអ្នកនិពន្ធចម្រៀងខ្មែរដ៏ជំនាញ។ សូមនិពន្ធបទចម្រៀងភាសាខ្មែរថ្មីមួយបទ ឱ្យមានចង្វាក់ណែន ពិរោះ ងាយស្រួលច្រៀង និងមានទម្រង់ [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Outro]។
+ប្រធានបទ៖ ${topicLabel}
+អារម្មណ៍/ចង្វាក់៖ ${moodLabel}
+ពាក្យគន្លឹះ ឬសាច់រឿងបន្ថែម៖ ${keyword || 'គ្មាន'}
+
+លក្ខខណ្ឌទម្រង់៖
+- បន្ទាត់ទី១ សូមសរសេរត្រឹម៖ TITLE: ចំណងជើងបទចម្រៀង
+- បន្ទាប់មកសរសេរទំនុកច្រៀងនៅបន្ទាត់បន្តបន្ទាប់ ដោយដាក់ ១ ឃ្លា ក្នុង ១ បន្ទាត់។
+- កុំសរសេរអត្ថបទពន្យល់ក្រៅពីចំណងជើង និងទំនុកច្រៀង។`;
+
+      btn.disabled = true;
+      statusEl.textContent = "🌐 កំពុងឱ្យ Gemini AI និពន្ធ...";
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.9 }
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!rawText) throw new Error('មិនមានទិន្នន័យត្រឡប់មកវិញ');
+
+        const lines = rawText.trim().split('\n');
+        let title = 'បទចម្រៀងនិពន្ធដោយ AI';
+        let lyrics = rawText.trim();
+
+        if (lines[0].toUpperCase().startsWith('TITLE:')) {
+          title = lines[0].replace(/^TITLE:\s*/i, '').trim() || title;
+          lyrics = lines.slice(1).join('\n').trim();
+        }
+
+        document.getElementById('songTitle').value = title;
+        document.getElementById('songTopic').value = topicLabel;
+        document.getElementById('lyricsInput').value = lyrics;
+        updateMusicPrompt();
+        updateSRT();
+
+        statusEl.textContent = "✅ Gemini AI និពន្ធរួចរាល់!";
+        showToast("Gemini AI បាននិពន្ធចម្រៀងថ្មីរួចរាល់!");
+      } catch (err) {
+        statusEl.textContent = "❌ មានបញ្ហា៖ " + err.message;
+        showToast("មិនអាចភ្ជាប់ Gemini API បានទេ!");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function loadPreset(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const data = presets[key];
+      document.getElementById('songTitle').value = data.title;
+      document.getElementById('songTopic').value = data.topic;
+      document.getElementById('lyricsInput').value = data.lyrics;
+      updateSRT();
+    }
+
+    function insertTag(tag) {
+      const textarea = document.getElementById('lyricsInput');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const insert = (start > 0 && text[start - 1] !== '\n' ? '\n' : '') + tag + '\n';
+      textarea.value = text.slice(0, start) + insert + text.slice(end);
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = start + insert.length;
+      updateSRT();
+    }
+
+    function formatSRTTime(totalSeconds) {
+      const totalMs = Math.max(0, Math.round(totalSeconds * 1000));
+      const ms = totalMs % 1000;
+      const totalSec = Math.floor(totalMs / 1000);
+      const hours = Math.floor(totalSec / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      const pad = (n, len = 2) => String(n).padStart(len, '0');
+      return `${pad(hours)}:${pad(minutes)}:${pad(seconds)},${pad(ms, 3)}`;
+    }
+
+    function updateSRT() {
+      const rawLyrics = document.getElementById('lyricsInput').value;
+      const secPerLine = parseFloat(document.getElementById('secPerLine').value) || 5;
+      const startOffset = parseFloat(document.getElementById('startOffset').value) || 0;
+      const skipTags = document.getElementById('skipTags').checked;
+
+      const lines = rawLyrics
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => {
+          if (!line) return false;
+          if (skipTags && /^\[.*\]$/.test(line)) return false;
+          return true;
+        });
+
+      document.getElementById('lineCount').textContent = `${lines.length} បន្ទាត់`;
+
+      let srtOutput = '';
+      let currentTime = startOffset;
+
+      lines.forEach((line, index) => {
+        const startStr = formatSRTTime(currentTime);
+        const endStr = formatSRTTime(currentTime + secPerLine);
+        srtOutput += `${index + 1}\n${startStr} --> ${endStr}\n${line}\n\n`;
+        currentTime += secPerLine;
+      });
+
+      document.getElementById('srtPreview').value = srtOutput.trim();
+    }
+
+    function sanitizeFilename(name) {
+      return (name || 'song').replace(/[\\/:*?"<>|]/g, '_').trim() || 'song';
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSRT() {
+      const srtContent = document.getElementById('srtPreview').value;
+      if (!srtContent) {
+        showToast('សូមបញ្ចូលទំនុកច្រៀងជាមុនសិន!');
+        return;
+      }
+      const title = sanitizeFilename(document.getElementById('songTitle').value);
+      triggerDownload(srtContent, `${title}.srt`, 'text/plain;charset=utf-8');
+      showToast(`បានទាញយក ${title}.srt រួចរាល់!`);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function downloadSongHTML() {
+      const title = document.getElementById('songTitle').value || 'បទចម្រៀងថ្មី';
+      const topic = document.getElementById('songTopic').value;
+      const lyrics = document.getElementById('lyricsInput').value;
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHTML(title)}</title>
+  <style>
+    body {
+      font-family: 'Khmer OS Battambang', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 24px;
+      line-height: 1.9;
+    }
+    .card {
+      background: #1e293b;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #334155;
+      color: #38bdf8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>${escapeHTML(title)}</h1>
+    <div class="badge">ប្រធានបទ៖ ${escapeHTML(topic)}</div>
+    <pre>${escapeHTML(lyrics)}</pre>
+  </div>
+</body>
+</html>`;
+
+      const filename = sanitizeFilename(title);
+      triggerDownload(htmlDoc, `${filename}.html`, 'text/html;charset=utf-8');
+      showToast(`បានទាញយក ${filename}.html រួចរាល់!`);
+    }
+
+    function copyText(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (!el.value) return;
+      navigator.clipboard.writeText(el.value).then(() => showToast(message));
+    }
+
+    function copyStylePrompt() {
+      const txt = document.getElementById('musicStyleText').textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast('បាន Copy AI Music Style!'));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ចាប់ផ្តើមដំណើរការដំបូង
+    updateMusicPrompt();
+    loadPreset('love', document.querySelector('.tab-btn'));
   </script>
 </body>
 </html>
